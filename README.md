@@ -13,11 +13,10 @@
 | | |
 |---|---|
 | 📖 **Module** | Logiciels Libres et Open Source |
+| 👩‍🏫 **Responsable** | Dr. Kazi Tani |
 | 👩‍🎓 **Réalisé par** | Sarra Benmansour |
 | 🌾 **Formation** | 4ᵉ année ingénieur d'État en agronomie (production végétale) |
 | 🏛️ **Université** | Abou Bekr Belkaid, Tlemcen |
-| 👩‍🏫 **Enseignante** | [nom de l'enseignante] |
-| 🎯 **Promotion** | [promo] |
 | 📅 **Année universitaire** | 2026-2027 |
 
 ## 🗺️ Architecture
