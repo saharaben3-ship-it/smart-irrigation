@@ -1,84 +1,113 @@
-📊 Configuration Node-RED
-1. Modules à installer (Manage Palette)
+# 📊 Configuration Node-RED
 
-@flowfuse/node-red-dashboard (pour les jauges et le bouton)
+[← Accueil](../README.md)
 
-node-red-contrib-influxdb (pour la sauvegarde des données)
+![Node-RED](https://img.shields.io/badge/Node--RED-Dashboard-8F0000?logo=nodered&logoColor=white)
+![MQTT](https://img.shields.io/badge/MQTT-broker.emqx.io-660066?logo=mqtt&logoColor=white)
+![InfluxDB](https://img.shields.io/badge/InfluxDB-1.x-22ADF6?logo=influxdb&logoColor=white)
 
-2. Connexion MQTT
+## 🗺️ Vue d'ensemble
 
-Serveur : broker.emqx.io
+```mermaid
+flowchart LR
+    subgraph UP["📤 Uplink : capteurs"]
+        A[mqtt in] --> B[change]
+        B --> C[gauge]
+        B --> D[chart]
+        B --> E[(influxdb out)]
+    end
+    subgraph DOWN["📥 Downlink : pompe"]
+        F[switch] --> G[mqtt out]
+    end
+```
 
-Port : 1883
+---
 
-Topics configurés :
+## 1. 🧩 Modules à installer
 
-LogicelsLibres/Sarra/temp (Température)
+**Menu → Manage palette → Install**
 
-LogicelsLibres/Sarra/hum (Humidité)
+| Module | Rôle |
+|---|---|
+| `@flowfuse/node-red-dashboard` | Jauges, courbes et bouton |
+| `node-red-contrib-influxdb` | Sauvegarde des données |
 
-LogicelsLibres/Sarra/soil (Humidité du sol)
+## 2. 📡 Connexion MQTT
 
-LogicelsLibres/Sarra/cmd (Commande Pompe)
+**Serveur :** `broker.emqx.io`  **Port :** `1883`
 
-3. Flux Uplink (Capteurs ➔ Dashboard + Base de données)
-Répéter cette structure pour les 3 capteurs (temp, hum, soil) :
+| Topic | Donnée | Sens |
+|---|---|---|
+| `LogicelsLibres/Sarra/temp` | 🌡️ Température | ESP32 → Node-RED |
+| `LogicelsLibres/Sarra/hum` | 💧 Humidité de l'air | ESP32 → Node-RED |
+| `LogicelsLibres/Sarra/soil` | 🌱 Humidité du sol | ESP32 → Node-RED |
+| `LogicelsLibres/Sarra/cmd` | 🚰 Commande de la pompe | Node-RED → ESP32 |
 
-Nœud mqtt in : relié au topic correspondant.
+> [!WARNING]
+> `broker.emqx.io` est un broker public, utilisé ici pour la démonstration. Toute personne connaissant le topic peut envoyer une commande.
 
-Nœud change :
+---
 
-Set msg.payload = $number(msg.payload) (pour convertir le texte en nombre).
+## 3. 📤 Flux Uplink : capteurs → dashboard et base de données
 
-Nœud gauge :
+Répéter cette structure pour les 3 capteurs : `temp`, `hum` et `soil`.
 
-Group : Smart Irrigation - LLOPi4S7
+### 🔹 `mqtt in`
+S'abonner au topic correspondant.
 
-Label : Température (ou 
-Humidité
-, Sol)
+### 🔹 `change`
+Convertit le texte reçu en nombre. Régler `Set msg.payload` sur le type **expression (JSONata)** :
 
-Range : -10 à 50 (Temp) / 0 à 100 (Hum/Sol)
+```text
+$number(payload)
+```
 
-Unit : °C (Temp) / % (Hum/Sol)
+### 🔹 `gauge` et `chart`
 
-Nœud 
-chart
- :
+**Group :** `Smart Irrigation - LLOPi4S7`
 
-Relié à la même sortie que la jauge (pour afficher la courbe).
+| Capteur | Label | Min | Max | Unité |
+|---|---|:---:|:---:|:---:|
+| `temp` | Température | -10 | 50 | °C |
+| `hum` | Humidité | 0 | 100 | % |
+| `soil` | Sol | 0 | 100 | % |
 
-Nœud influxdb out :
+Le `chart` se branche sur la même sortie que la `gauge` pour afficher la courbe.
 
-Version : 1.x
+### 🔹 `influxdb out`
 
-Host : localhost:8086
+| Paramètre | Valeur |
+|---|---|
+| Version | `1.x` |
+| Hôte et port | `localhost:8086` |
+| Database | `irrigation` |
+| Measurement | `temp`, `hum` ou `soil` |
 
-Database : irrigation
+> [!IMPORTANT]
+> Créer la base `irrigation` avant de déployer. Les majuscules et minuscules comptent.
 
-Measurement : temp / hum / soil
+---
 
-Relier ce nœud à la sortie du nœud change.
+## 4. 📥 Flux Downlink : contrôle de la pompe
 
-4. Flux Downlink (Contrôle de la pompe)
+| Nœud | Réglage |
+|---|---|
+| `switch` (Dashboard) | Label : `Water pump` |
+| `mqtt out` | Topic : `LogicelsLibres/Sarra/cmd` |
 
-Nœud switch (Dashboard) : Label Water pump
+Relier directement le `switch` au `mqtt out`.
 
-Nœud mqtt out :
+## 5. 🔗 Ordre de câblage
 
-Topic : LogicelsLibres/Sarra/cmd
+| Flux | Chaîne |
+|---|---|
+| Données | `mqtt in` ➜ `change` ➜ `gauge` + `chart` + `influxdb out` |
+| Commande | `switch` ➜ `mqtt out` |
 
-Relier le switch directement au mqtt out.
+## 6. 🚀 Déploiement
 
-5. Ordre de câblage (De gauche à droite)
+1. Cliquer sur **Deploy**.
+2. Ouvrir le dashboard : <http://localhost:1880/dashboard>
 
-Pour l'envoi des données : mqtt in ➔ change ➔ gauge ET ➔ chart ET ➔ influxdb out.
-
-Pour la commande : switch ➔ mqtt out.
-
-6. Déploiement
-
-Cliquer sur Deploy.
-
-Ouvrir le Dashboard : http://localhost:1880/dashboard.
-
+> [!TIP]
+> Le flux peut aussi être importé directement : **Menu → Import**, choisir `flows.json`, puis **Deploy**.
