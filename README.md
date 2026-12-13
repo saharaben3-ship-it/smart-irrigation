@@ -32,8 +32,7 @@ flowchart LR
 ```
 
 ## 📥 Télécharger en PDF
-
-[![Tutoriel PDF]([https://img.shields.io/badge/📘_Tutoriel-Ouvrir_le_PDF-2F6B4F?style=for-the-badge](https://drive.google.com/file/d/14qNILOPR43v0NHXNJYIkQqBjKIhxE_gW/view?usp=drive_link))](Tutoriel_irrigation_ESP32.pdf)
+**([https://drive.google.com/uc?export=download&id=TON_ID_ICI](https://drive.google.com/file/d/14qNILOPR43v0NHXNJYIkQqBjKIhxE_gW/view?usp=drive_link))**
 
 ## 📚 Contenu
 
