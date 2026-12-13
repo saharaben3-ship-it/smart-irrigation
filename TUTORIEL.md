@@ -11,7 +11,8 @@
 - Module relais 1 canal 5 V
 - Mini pompe 3-5 V, adaptateur 5 V 2 A, prise DC femelle à bornier
 - Breadboard et câbles
-- Conseillé : diode 1N4007
+- 13 jumpers mâle-mâle
+- 2 jumpers mâle-femelle
 
 ## 2. Logiciels
 1. **Arduino IDE 2**, puis dans le Boards Manager : « esp32 » d’Espressif Systems.
