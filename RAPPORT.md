@@ -3,9 +3,9 @@
 [← Accueil](README.md)
 
 **Module :** Logiciels Libres et Open Source
-**Réalisé par :** Sarra [nom complet]
-**Enseignante :** [nom]
-**Année :** [année]
+**Réalisé par :** Sarra BENMANSOUR
+**Promotion :** 4ème ingénieur en agronomie - Production Végétale
+**Année :** 2026/2027
 
 ## 1. Objectif
 Lire des données environnementales, les transmettre par MQTT, les afficher, les enregistrer et commander une pompe à distance, en s’appuyant sur des logiciels libres.
@@ -41,8 +41,14 @@ Le broker `broker.emqx.io` est un service public gratuit utilisé pour la démon
 ### Historique InfluxDB
 ![InfluxDB](images/influxdb.png)
 
+### Programmation avec Arduino IDE
+![Arduino](images/arduino.png)
+
+### Test de la communication avec MQTTX
+![MQTTX](images/mqttx.png)
+
 ## 5. Vidéo de démonstration
-[Coller ici le lien de la vidéo, seul sur sa ligne]
+[[Coller ici le lien de la vidéo, seul sur sa ligne]](https://drive.google.com/drive/folders/14l44RTfhaB1yrzjFgI2NsFp8_qzDzUmR?usp=sharing)
 
 ## 6. Difficultés et solutions
 
@@ -57,4 +63,4 @@ Le broker `broker.emqx.io` est un service public gratuit utilisé pour la démon
 La valeur du sol (0 ou 100) n’est pas une mesure réelle. Le broker public n’est pas protégé. Améliorations : capteur neuf et calibré, broker privé, mode automatique, historique de la pompe.
 
 ## 8. Conclusion
-[Deux ou trois phrases : ce que j’ai appris, l’apport des logiciels libres.]
+Ce projet cumule plusieurs aspects techniques: programation, assemblages, architecture des flux, orientation solution, dashboards, base de données, MQTT et autres.
