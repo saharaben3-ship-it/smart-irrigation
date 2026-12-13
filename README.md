@@ -46,8 +46,8 @@ flowchart LR
 | 📡 [MQTTX](mqttx) | Tests des messages |
 | 🗄️ [InfluxDB](influxdb) | Historique des mesures |
 
-## 📥 Télécharger Tutoriel en PDF
-**([https://drive.google.com/uc?export=download&id=14qNILOPR43v0NHXNJYIkQqBjKIhxE_gW])**
+### 📥 Télécharger le Tutoriel en PDF
+👉 **[Cliquez ici pour télécharger le PDF](https://drive.google.com/uc?export=download&id=14qNILOPR43v0NHXNYlkQqBjKJhxE_gW)**
 
 > [!NOTE]
 > Le capteur de sol utilisé est défectueux : le toucher simule le déclenchement.
