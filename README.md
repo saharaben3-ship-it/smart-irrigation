@@ -38,6 +38,7 @@ flowchart LR
 | Document | Description |
 |---|---|
 | 📘 [Tutoriel](TUTORIEL.md) | Réalisation de A à Z |
+| 📄 Tutoriel PDF | ⏳ Bientôt disponible |
 | 📝 [Rapport](RAPPORT.md) | Démarche, photos et vidéo |
 | 💻 [Code ESP32](firmware/irrigation_mqtt) | Programme de la carte |
 | 🔀 [Node-RED](node-red) | Configuration et flux |
