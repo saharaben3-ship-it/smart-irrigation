@@ -79,6 +79,7 @@ La pompe tourne 10 s, se repose 10 s, puis le capteur est relu.
 | Problème | Solution |
 |---|---|
 | `manuel` reste à 0 | Vérifier le topic et Deploy ; le code accepte on/off et true/false |
-| `database not found` | Créer la base avec le nom exact |
-| Node-RED inaccessible | Relancer `node-red` et garder la fenêtre ouverte |
+| `Node Red perd acces au serveur` | vérifier si console InfluxDB en core ouverte |
+| `Capteur de sol défaillant (valeurs oscillantes et incohérentes)` | Contournement logiciel : le capteur est utilisé comme un déclencheur tactile (valeur > seuil = sol humide à 100%, sinon 0%). |
+| `montage de pompe correcte mais pompe ne lance pas` | in out sur epsp32s3 soudés |
 | La valeur monte quand la pompe tourne | Éloigner les fils, ajouter la diode ; le code ignore le capteur pendant l’arrosage |
