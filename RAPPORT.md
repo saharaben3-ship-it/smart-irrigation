@@ -29,6 +29,9 @@ Le broker `broker.emqx.io` est un service public gratuit utilisé pour la démon
 
 ## 4. Réalisation
 
+### Schéma
+![Montage](images/schema.jpeg)
+
 ### Montage
 ![Montage](images/montage.jfif)
 
