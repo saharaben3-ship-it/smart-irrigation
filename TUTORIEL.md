@@ -11,8 +11,7 @@
 - Module relais 1 canal 5 V
 - Mini pompe 3-5 V, adaptateur 5 V 2 A, prise DC femelle à bornier
 - Breadboard et câbles
-- 13 jumpers mâle-mâle
-- 2 jumpers mâle-femelle
+- Conseillé : diode 1N4007
 
 ## 2. Logiciels
 1. **Arduino IDE 2**, puis dans le Boards Manager : « esp32 » d’Espressif Systems.
@@ -49,9 +48,11 @@ La diode se place aux bornes de la pompe, bague côté (+). Vérifier au multim�
 Pour réutiliser ce projet, remplacer `LogicelsLibres/Sarra` par ses propres topics, dans le code et dans Node-RED.
 
 ## 5. Base de données
-1. Lancer `influxd.exe` et laisser la fenêtre ouverte.
-2. Lancer `influx.exe` et taper : `CREATE DATABASE irrigation`
+1. Dans `C:\influxdb`, lancer `.\influxd.exe` et laisser la fenêtre ouverte.
+2. Dans un deuxième terminal, lancer `.\influx.exe` et taper : `CREATE DATABASE irrigation`
 3. Vérifier avec `SHOW DATABASES`. Les majuscules comptent.
+
+➡️ Détails : [page InfluxDB](influxdb)
 
 ## 6. Node-RED
 1. Taper `node-red` dans un terminal, ouvrir `http://localhost:1880`.
@@ -61,9 +62,11 @@ Pour réutiliser ce projet, remplacer `LogicelsLibres/Sarra` par ses propres top
 Pour construire le flux soi-même :
 
 - Pour `temp`, `hum` et `soil` : un nœud **mqtt in** (`broker.emqx.io:1883`), puis un nœud **change** qui règle `msg.payload` sur l’expression `$number(payload)`.
-- Relier chaque nœud change à une **gauge**, à un **chart** (ligne) et à un **influxdb out**.
+- Relier chaque nœud change à une **gauge** et à un **influxdb out**. Pour la température, ajouter aussi un **chart** (ligne).
 - Serveur InfluxDB : version 1.x, `localhost:8086`, base `irrigation`. Mesures : `temp`, `hum`, `soil`.
 - Un **switch** relié à un **mqtt out** sur `LogicelsLibres/Sarra/cmd`.
+
+➡️ Détails : [page Node-RED](node-red)
 
 ## 7. Tester
 1. Ouvrir `http://localhost:1880/dashboard`.
@@ -75,12 +78,13 @@ La pompe tourne 10 s, se repose 10 s, puis le capteur est relu.
 
 **Calibration :** relever `raw` au repos et au toucher (ou dans la terre sèche et humide), puis placer `SEUIL` entre les deux. Avec un capteur capacitif en bon état, la valeur baisse quand le sol est humide : la condition devient `raw > SEUIL` pour un sol **sec**.
 
+➡️ Tester les messages : [page MQTTX](mqttx)
+
 ## 8. Dépannage
 
 | Problème | Solution |
 |---|---|
 | `manuel` reste à 0 | Vérifier le topic et Deploy ; le code accepte on/off et true/false |
-| `Node Red perd acces au serveur` | vérifier si console InfluxDB en core ouverte |
-| `Capteur de sol défaillant (valeurs oscillantes et incohérentes)` | Contournement logiciel : le capteur est utilisé comme un déclencheur tactile (valeur > seuil = sol humide à 100%, sinon 0%). |
-| `montage de pompe correcte mais pompe ne lance pas` | in out sur epsp32s3 soudés |
+| `database not found` | Créer la base avec le nom exact |
+| Node-RED inaccessible | Relancer `node-red` et garder la fenêtre ouverte |
 | La valeur monte quand la pompe tourne | Éloigner les fils, ajouter la diode ; le code ignore le capteur pendant l’arrosage |
