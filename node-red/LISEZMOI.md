@@ -10,15 +10,14 @@
 
 ```mermaid
 flowchart LR
-    subgraph UP["📤 Uplink : capteurs"]
-        A[mqtt in] --> B[change]
-        B --> C[gauge]
-        B --> D[chart]
-        B --> E[(influxdb out)]
-    end
-    subgraph DOWN["📥 Downlink : pompe"]
-        F[switch] --> G[mqtt out]
-    end
+    T1[mqtt in temp] --> T2[change] --> T3[gauge]
+    T2 --> T4[chart]
+    T2 --> T5[(influxdb out)]
+    H1[mqtt in hum] --> H2[change] --> H3[gauge]
+    H2 --> H5[(influxdb out)]
+    S1[mqtt in soil] --> S2[change] --> S3[gauge]
+    S2 --> S5[(influxdb out)]
+    P1[switch Water pump] --> P2[mqtt out cmd]
 ```
 
 ---
@@ -29,7 +28,7 @@ flowchart LR
 
 | Module | Rôle |
 |---|---|
-| `@flowfuse/node-red-dashboard` | Jauges, courbes et bouton |
+| `@flowfuse/node-red-dashboard` | Jauges, courbe et bouton |
 | `node-red-contrib-influxdb` | Sauvegarde des données |
 
 ## 2. 📡 Connexion MQTT
@@ -62,7 +61,7 @@ Convertit le texte reçu en nombre. Régler `Set msg.payload` sur le type **expr
 $number(payload)
 ```
 
-### 🔹 `gauge` et `chart`
+### 🔹 `gauge` (3 capteurs) et `chart` (température)
 
 **Group :** `Smart Irrigation - LLOPi4S7`
 
@@ -72,7 +71,7 @@ $number(payload)
 | `hum` | Humidité | 0 | 100 | % |
 | `soil` | Sol | 0 | 100 | % |
 
-Le `chart` se branche sur la même sortie que la `gauge` pour afficher la courbe.
+Un seul `chart`, **Temperature (°C)**, est branché sur la sortie du `change` de la température.
 
 ### 🔹 `influxdb out`
 
@@ -101,7 +100,8 @@ Relier directement le `switch` au `mqtt out`.
 
 | Flux | Chaîne |
 |---|---|
-| Données | `mqtt in` ➜ `change` ➜ `gauge` + `chart` + `influxdb out` |
+| Température | `mqtt in` ➜ `change` ➜ `gauge` + `chart` + `influxdb out` |
+| Humidité et sol | `mqtt in` ➜ `change` ➜ `gauge` + `influxdb out` |
 | Commande | `switch` ➜ `mqtt out` |
 
 ## 6. 🚀 Déploiement
