@@ -31,9 +31,6 @@ flowchart LR
     E --> R[Relais] --> P[Pompe]
 ```
 
-## 📥 Télécharger en PDF
-**([https://drive.google.com/uc?export=download&id=14qNILOPR43v0NHXNJYIkQqBjKIhxE_gW])**
-
 ## 📚 Contenu
 
 | Page | Description |
@@ -44,6 +41,9 @@ flowchart LR
 | 🔀 [Node-RED](node-red) | Flux et dashboard |
 | 📡 [MQTTX](mqttx) | Tests des messages |
 | 🗄️ [InfluxDB](influxdb) | Historique des mesures |
+
+## 📥 Télécharger Tutoriel en PDF
+**([https://drive.google.com/uc?export=download&id=14qNILOPR43v0NHXNJYIkQqBjKIhxE_gW])**
 
 > [!NOTE]
 > Le capteur de sol utilisé est défectueux : le toucher simule le déclenchement.
