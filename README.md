@@ -6,9 +6,19 @@
 ![InfluxDB](https://img.shields.io/badge/InfluxDB-1.8-22ADF6?logo=influxdb&logoColor=white)
 ![Licence](https://img.shields.io/badge/Licence-MIT-green)
 
-Projet du module **Logiciels Libres et Open Source** : une ESP32-S3 mesure l'environnement, communique en MQTT avec Node-RED, enregistre les données dans InfluxDB et pilote une pompe.
+> Une **ESP32-S3** mesure l'environnement, communique en **MQTT** avec **Node-RED**, enregistre les données dans **InfluxDB** et pilote une **pompe**.
 
-**Réalisé par :** Sarra Benmansour, 4ᵉ année ingénieur d'État en agronomie (production végétale), Université Abou Bekr Belkaid, Tlemcen.
+## 🎓 Fiche du projet
+
+| | |
+|---|---|
+| 📖 **Module** | Logiciels Libres et Open Source |
+| 👩‍🎓 **Réalisé par** | Sarra Benmansour |
+| 🌾 **Formation** | 4ᵉ année ingénieur d'État en agronomie (production végétale) |
+| 🏛️ **Université** | Abou Bekr Belkaid, Tlemcen |
+| 👩‍🏫 **Enseignante** | [nom de l'enseignante] |
+| 🎯 **Promotion** | [promo] |
+| 📅 **Année universitaire** | 2026-2027 |
 
 ## 🗺️ Architecture
 
