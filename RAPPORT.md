@@ -30,7 +30,7 @@ Le broker `broker.emqx.io` est un service public gratuit utilisé pour la démon
 ## 4. Réalisation
 
 ### Montage
-![Montage](images/montage.jpg)
+![Montage](images/montage.jfif)
 
 ### Flux Node-RED
 ![Flux](images/flux.png)
