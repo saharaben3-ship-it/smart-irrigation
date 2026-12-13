@@ -14,9 +14,10 @@
 |---|---|
 | 📖 **Module** | Logiciels Libres et Open Source |
 | 👩‍🎓 **Réalisé par** | Sarra Benmansour |
-| 🌾 **Formation** | 4ᵉ année ingénieur d'État en agronomie - production végétale |
+| 🌾 **Formation** | 4ᵉ année ingénieur d'État en agronomie (production végétale) |
 | 🏛️ **Université** | Abou Bekr Belkaid, Tlemcen |
-| 👩‍🏫 **Enseignante** | DR. Kazi Tani L. |
+| 👩‍🏫 **Enseignante** | [nom de l'enseignante] |
+| 🎯 **Promotion** | [promo] |
 | 📅 **Année universitaire** | 2026-2027 |
 
 ## 🗺️ Architecture
@@ -30,6 +31,10 @@ flowchart LR
     N --> I[(InfluxDB)]
     E --> R[Relais] --> P[Pompe]
 ```
+
+## 📥 Télécharger en PDF
+
+[![Tutoriel PDF]([https://img.shields.io/badge/📘_Tutoriel-Ouvrir_le_PDF-2F6B4F?style=for-the-badge](https://drive.google.com/file/d/14qNILOPR43v0NHXNJYIkQqBjKIhxE_gW/view?usp=drive_link))](Tutoriel_irrigation_ESP32.pdf)
 
 ## 📚 Contenu
 
