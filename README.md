@@ -19,6 +19,10 @@
 | 🏛️ **Université** | Abou Bekr Belkaid, Tlemcen |
 | 📅 **Année universitaire** | 2026-2027 |
 
+## 📝 Résumé
+
+Ce projet consiste en la conception d'un système d'irrigation automatisé basé sur un microcontrôleur ESP32-S3. L'architecture repose sur la lecture de capteurs (température/humidité via I2C et humidité du sol via ADC) et sur la communication bidirectionnelle via le protocole MQTT (broker EMQX). Les données sont supervisées et contrôlées sur un dashboard Node-RED, avec un archivage historique assuré par InfluxDB. Le contrôle de la pompe s'effectue via un relais, avec une logique cyclique (10s d'activation / 10s de repos) et un mode manuel distant. Face à la défaillance matérielle du capteur de sol (valeurs instables), une méthode de contournement logicielle a été implémentée : le capteur est utilisé comme un déclencheur tactile basé sur un seuil ADC, garantissant la validation fonctionnelle de la chaîne complète (acquisition, transmission, stockage et actionnement).
+
 ## 🗺️ Architecture
 
 ```mermaid
