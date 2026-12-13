@@ -48,7 +48,7 @@ Le broker `broker.emqx.io` est un service public gratuit utilisé pour la démon
 ![MQTTX](images/mqttx.png)
 
 ## 5. Vidéo de démonstration
-[[Coller ici le lien de la vidéo, seul sur sa ligne]](https://drive.google.com/file/d/14U1asxK1Rwn0uw0NZgbvgdb59CHxUwlt/view?usp=sharing))
+(https://drive.google.com/file/d/14U1asxK1Rwn0uw0NZgbvgdb59CHxUwlt/view?usp=sharing))
 
 ## 6. Difficultés et solutions
 
