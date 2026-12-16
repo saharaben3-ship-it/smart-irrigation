@@ -44,7 +44,7 @@ flowchart LR
 | 💻 [Code ESP32](firmware/irrigation_mqtt) | Programme Arduino |
 | 🔀 [Node-RED](node-red) | Flux et dashboard |
 | 📡 [MQTTX](firmware/irrigation_mqtt/README_MQTTX.md) | Tests des messages |
-| 🗄️ [InfluxDB](influxdb) | Historique des mesures |
+| 🗄️ [InfluxDB](InfluxDB/README.md) | Historique des mesures |
 
 ### 📥 Télécharger le Tutoriel en PDF
 👉 **[Cliquez ici pour télécharger le PDF](https://drive.google.com/uc?export=download&id=14qNILOPR43v0NHXNYlkQqBjKJhxE_gW)**
